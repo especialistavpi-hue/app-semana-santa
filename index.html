@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧭 Ayacucho Trip 2026</title>
+    <style>
+        :root { --bg: #121212; --card: #1e1e1e; --primary: #ff5e00; --text: #f0f0f0; --gray: #888; }
+        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 0; display: flex; justify-content: center; }
+        .app-container { width: 100%; max-width: 480px; min-height: 100vh; background: var(--bg); padding-bottom: 40px; }
+        .header { background: linear-gradient(135deg, #ff5e00, #ff0055); padding: 40px 20px 30px; border-bottom-left-radius: 30px; border-bottom-right-radius: 30px; text-align: center; box-shadow: 0 4px 20px rgba(255, 94, 0, 0.4); }
+        .header h1 { margin: 0; font-size: 26px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; }
+        .header p { margin: 8px 0 0; font-size: 14px; opacity: 0.9; font-weight: 300; }
+        .days-nav { display: flex; justify-content: space-around; padding: 25px 15px 15px; position: sticky; top: 0; background: var(--bg); z-index: 10; }
+        .day-btn { background: transparent; border: none; color: var(--gray); font-size: 15px; font-weight: bold; padding: 10px; cursor: pointer; transition: 0.3s; }
+        .day-btn.active { color: var(--primary); font-size: 18px; }
+        .content { padding: 10px 20px; display: none; animation: slideUp 0.4s ease-out; }
+        .content.active { display: block; }
+        .event-card { background: var(--card); border-left: 5px solid var(--primary); padding: 18px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+        .event-time { font-size: 12px; color: var(--primary); font-weight: 800; margin-bottom: 6px; display: block; text-transform: uppercase; }
+        .event-title { margin: 0 0 6px 0; font-size: 17px; font-weight: 700; }
+        .event-desc { margin: 0; font-size: 13px; color: #bbb; line-height: 1.5; }
+        .rules-card { background: rgba(255, 94, 0, 0.1); border: 1px solid rgba(255, 94, 0, 0.3); padding: 20px; border-radius: 15px; margin: 25px 20px; }
+        .rules-card h3 { margin: 0 0 12px 0; color: var(--primary); font-size: 16px; display: flex; align-items: center; gap: 8px; }
+        .rules-card ul { margin: 0; padding-left: 18px; font-size: 13px; color: #ddd; }
+        .rules-card li { margin-bottom: 8px; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="header">
+        <h1>AYACUCHO 2026</h1>
+        <p>ITINERARIO DE GRUPO • CAÑETE</p>
+    </div>
+
+    <div class="days-nav">
+        <button class="day-btn active" onclick="showDay('jueves', this)">JUE</button>
+        <button class="day-btn" onclick="showDay('viernes', this)">VIE</button>
+        <button class="day-btn" onclick="showDay('sabado', this)">SÁB</button>
+        <button class="day-btn" onclick="showDay('domingo', this)">DOM</button>
+    </div>
+
+    <div id="jueves" class="content active">
+        <div class="event-card">
+            <span class="event-time">09:30 PM</span>
+            <h3 class="event-title">Salida de San Vicente 📍</h3>
+            <p class="event-desc">Punto de encuentro: Plaza de Armas. Viaje nocturno a Ayacucho.</p>
+        </div>
+    </div>
+
+    <div id="viernes" class="content">
+        <div class="event-card">
+            <span class="event-time">06:00 AM - 08:00 AM</span>
+            <h3 class="event-title">Llegada y Mercado 🛒</h3>
+            <p class="event-desc">Llegada a la ciudad y compras de víveres básicos.</p>
+        </div>
+        <div class="event-card">
+            <span class="event-time">10:00 AM - 12:00 PM</span>
+            <h3 class="event-title">Check-in y Descanso 🏨</h3>
+            <p class="event-desc">Instalación en el hotel y siesta reparadora.</p>
+        </div>
+        <div class="event-card">
+            <span class="event-time">01:00 PM - 03:00 PM</span>
+            <h3 class="event-title">Almuerzo en LIMACOS 🍽️</h3>
+            <p class="event-desc">Primer encuentro gastronómico del grupo.</p>
+        </div>
+        <div class="event-card">
+            <span class="event-time">04:00 PM - 06:00 PM</span>
+            <h3 class="event-title">Mirador Intiwarkuna 🌄</h3>
+            <p class="event-desc">Visita panorámica y sesión de fotos.</p>
+        </div>
+    </div>
+
+    <div id="sabado" class="content">
+        <div class="event-card">
+            <span class="event-time">09:00 AM</span>
+            <h3 class="event-title">Desayuno y Mañana Libre 🚶‍♂️</h3>
+            <p class="event-desc">Tiempo libre para explorar el centro histórico.</p>
+        </div>
+        <div class="event-card">
+            <span class="event-time">04:00 PM - 06:00 PM</span>
+            <h3 class="event-title">Mirador Acuchimay 📸</h3>
+            <p class="event-desc">Disfrutamos de la vista panorámica de la ciudad.</p>
+        </div>
+        <div class="event-card">
+            <span class="event-time">Noche</span>
+            <h3 class="event-title">Fiesta en la Plaza 🪩</h3>
+            <p class="event-desc">Salida nocturna grupal por la Plaza de Armas.</p>
+        </div>
+    </div>
+
+    <div id="domingo" class="content">
+        <div class="event-card">
+            <span class="event-time">09:00 AM - 03:00 PM</span>
+            <h3 class="event-title">Pascua Toro 🐂</h3>
+            <p class="event-desc">Participación en el evento central de las festividades.</p>
+        </div>
+        <div class="event-card">
+            <span class="event-time">Tarde</span>
+            <h3 class="event-title">Retorno a Cañete 🚌</h3>
+            <p class="event-desc">Fin del itinerario y viaje de regreso a casa.</p>
+        </div>
+    </div>
+
+    <div class="rules-card">
+        <h3>⚠️ Reglas de Oro</h3>
+        <ul>
+            <li>La prioridad es disfrutar y pasarla bien.</li>
+            <li>Siempre moverse en grupo por seguridad.</li>
+            <li>Llevar casaca porque el frío aprieta de noche.</li>
+            <li>El domingo habrá mucha gente, salgamos con tiempo.</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    function showDay(dayId, btn) {
+        document.querySelectorAll('.content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.day-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById(dayId).classList.add('active');
+        btn.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
